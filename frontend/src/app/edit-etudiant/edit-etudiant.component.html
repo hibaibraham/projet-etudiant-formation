@@ -1,0 +1,46 @@
+<h2>Modifier Étudiant</h2>
+
+<form [formGroup]="formEtudiant" (ngSubmit)="submit()">
+
+  <div class="form-group mb-2">
+    <label>Nom</label>
+    <input formControlName="nom" class="form-control" type="text">
+    <div *ngIf="submitted && formEtudiant.get('nom')?.invalid" class="text-danger small">Le nom est obligatoire.</div>
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Prénom</label>
+    <input formControlName="prenom" class="form-control" type="text">
+    <div *ngIf="submitted && formEtudiant.get('prenom')?.invalid" class="text-danger small">Le prénom est obligatoire.</div>
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Email</label>
+    <input formControlName="email" class="form-control" type="email">
+    <div *ngIf="submitted && formEtudiant.get('email')?.invalid" class="text-danger small">Un email valide est obligatoire.</div>
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Date de naissance</label>
+    <input formControlName="dateNaissance" class="form-control" type="date">
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Téléphone</label>
+    <input formControlName="telephone" class="form-control" type="text">
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Formation</label>
+    <select formControlName="formation" class="form-select">
+      <option value="">-- Sélectionner une formation --</option>
+      <option *ngFor="let f of formations" [value]="f.id">{{ f.nom }} ({{ f.niveau }})</option>
+    </select>
+  </div>
+
+  <div class="form-group mt-3">
+    <button type="submit" class="btn btn-outline-warning me-2">Modifier</button>
+    <button type="button" class="btn btn-outline-secondary" routerLink="/etudiants">Annuler</button>
+  </div>
+
+</form>

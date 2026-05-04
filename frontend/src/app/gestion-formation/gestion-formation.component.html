@@ -1,0 +1,27 @@
+<h2>Gestion des Formations</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Niveau</th>
+      <th>Durée (mois)</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let formation of formations">
+      <td>{{ formation.nom }}</td>
+      <td><span class="badge bg-info text-dark">{{ formation.niveau }}</span></td>
+      <td>{{ formation.duree }}</td>
+      <td>{{ formation.description || '—' }}</td>
+      <td>
+        <button [routerLink]="['/formations/edit', formation.id]" class="btn btn-sm btn-warning me-1">Modifier</button>
+        <button (click)="deleteFormation(formation)" class="btn btn-sm btn-danger">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="formations.length === 0" class="text-muted text-center">Aucune formation trouvée.</p>

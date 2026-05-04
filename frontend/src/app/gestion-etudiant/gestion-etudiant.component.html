@@ -1,0 +1,54 @@
+<h2>Gestion des Étudiants</h2>
+
+<!-- Filtres -->
+<div class="row mb-3">
+  <div class="col-md-5">
+    <input
+      type="text"
+      class="form-control"
+      placeholder=" Rechercher par nom ou prénom..."
+      [(ngModel)]="searchNom"
+      (ngModelChange)="onSearch()"
+    />
+  </div>
+  <div class="col-md-4">
+    <select class="form-select" [(ngModel)]="selectedFormation" (ngModelChange)="onSearch()">
+      <option value="">Toutes les formations</option>
+      <option *ngFor="let f of formations" [value]="f.id">{{ f.nom }}</option>
+    </select>
+  </div>
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Prénom</th>
+      <th>Email</th>
+      <th>Téléphone</th>
+      <th>Formation</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let etudiant of etudiants">
+      <td>{{ etudiant.nom }}</td>
+      <td>{{ etudiant.prenom }}</td>
+      <td>{{ etudiant.email }}</td>
+      <td>{{ etudiant.telephone || '—' }}</td>
+      <td>
+        <span class="badge bg-primary" *ngIf="getFormationNom(etudiant) !== '—'">
+          {{ getFormationNom(etudiant) }}
+        </span>
+        <span *ngIf="getFormationNom(etudiant) === '—'" class="text-muted">Non affecté</span>
+      </td>
+      <td>
+        <button [routerLink]="['/etudiants/detail', etudiant.id]" class="btn btn-sm btn-info me-1">Détail</button>
+        <button [routerLink]="['/etudiants/edit', etudiant.id]" class="btn btn-sm btn-warning me-1">Modifier</button>
+        <button (click)="deleteEtudiant(etudiant)" class="btn btn-sm btn-danger">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="etudiants.length === 0" class="text-muted text-center">Aucun étudiant trouvé.</p>

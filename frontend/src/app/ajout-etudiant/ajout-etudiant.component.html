@@ -1,0 +1,46 @@
+<h2>Ajout Étudiant</h2>
+
+<form [formGroup]="formEtudiant" (ngSubmit)="submit()">
+
+  <div class="form-group mb-2">
+    <label for="nom">Nom</label>
+    <input formControlName="nom" class="form-control" type="text" placeholder="Nom de l'étudiant">
+    <div *ngIf="submitted && formEtudiant.get('nom')?.invalid" class="text-danger small">Le nom est obligatoire.</div>
+  </div>
+
+  <div class="form-group mb-2">
+    <label for="prenom">Prénom</label>
+    <input formControlName="prenom" class="form-control" type="text" placeholder="Prénom de l'étudiant">
+    <div *ngIf="submitted && formEtudiant.get('prenom')?.invalid" class="text-danger small">Le prénom est obligatoire.</div>
+  </div>
+
+  <div class="form-group mb-2">
+    <label for="email">Email</label>
+    <input formControlName="email" class="form-control" type="email" placeholder="email@exemple.com">
+    <div *ngIf="submitted && formEtudiant.get('email')?.invalid" class="text-danger small">Un email valide est obligatoire.</div>
+  </div>
+
+  <div class="form-group mb-2">
+    <label for="dateNaissance">Date de naissance</label>
+    <input formControlName="dateNaissance" class="form-control" type="date">
+  </div>
+
+  <div class="form-group mb-2">
+    <label for="telephone">Téléphone</label>
+    <input formControlName="telephone" class="form-control" type="text" placeholder="Ex: 22 345 678">
+  </div>
+
+  <div class="form-group mb-2">
+    <label for="formation">Formation</label>
+    <select formControlName="formation" class="form-select">
+      <option value="">-- Sélectionner une formation --</option>
+      <option *ngFor="let f of formations" [value]="f.id">{{ f.nom }} ({{ f.niveau }})</option>
+    </select>
+  </div>
+
+  <div class="form-group mt-3">
+    <button type="submit" class="btn btn-outline-success me-2">Envoyer</button>
+    <button type="button" class="btn btn-outline-secondary" routerLink="/etudiants">Annuler</button>
+  </div>
+
+</form>

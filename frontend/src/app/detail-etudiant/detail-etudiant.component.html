@@ -1,0 +1,28 @@
+<h2>Détail de l'Étudiant</h2>
+
+<div *ngIf="etudiant" class="card mt-3" style="max-width: 500px;">
+  <div class="card-body">
+    <h5 class="card-title">{{ etudiant.nom }} {{ etudiant.prenom }}</h5>
+    <hr>
+    <p><strong>Email :</strong> {{ etudiant.email }}</p>
+    <p><strong>Téléphone :</strong> {{ etudiant.telephone || '—' }}</p>
+    <p><strong>Date de naissance :</strong>
+      {{ etudiant.dateNaissance ? (etudiant.dateNaissance | date:'dd/MM/yyyy') : '—' }}
+    </p>
+    <p>
+      <strong>Formation :</strong>
+      <span *ngIf="etudiant.formation && etudiant.formation.nom">
+        {{ etudiant.formation.nom }} — {{ etudiant.formation.niveau }}
+        ({{ etudiant.formation.duree }} mois)
+      </span>
+      <span *ngIf="!etudiant.formation || !etudiant.formation.nom" class="text-muted">Non affecté</span>
+    </p>
+    <p><strong>Inscrit le :</strong> {{ etudiant.createdAt | date:'dd/MM/yyyy' }}</p>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <button [routerLink]="['/etudiants/edit', etudiant.id]" class="btn btn-warning btn-sm">Modifier</button>
+    <button (click)="retourListe()" class="btn btn-secondary btn-sm">Retour à la liste</button>
+  </div>
+</div>
+
+<p *ngIf="!etudiant" class="text-muted">Chargement...</p>
